@@ -1,39 +1,46 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The questions nobody asks at dinner</title>
-<meta name="claude:search" content="A free printable list of 28 questions to ask parents and grandparents about their life, grouped by childhood, leaving home, love, hard years, raising children and more, with tips for recording the answers. A warm one-page handout.">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#21392f">
+<title>The questions nobody asks at dinner · Memento</title>
+<meta name="claude:search" content="A free printable list of 28 questions to ask parents and grandparents about their life, grouped by childhood, leaving home, love, hard years, raising children and more, with tips for recording the answers. Warm editorial page on paper.">
+<meta name="description" content="28 questions to ask your parents and grandparents, free from Memento.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c2a2b);--ink:light-dark(#1b2424,#eef5f3);--mute:light-dark(#4d5c5b,#b9cbc8);--teal:#0f3d3e;--coral:#ff7a59;--line:light-dark(#d7e2e0,#24494a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f5f2ec;--ink:#1a1814;--mute:#5d574d;--rule:#ddd6c9;--red:#b03a22;--cloth:#21392f;--serif:Newsreader,Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-header{background:var(--teal);color:#fff;padding:40px 20px 32px}
-header div,main{max-width:760px;margin:0 auto}
-h1,h2{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,6vw,46px)}
-header p{margin:12px 0 0;color:#cfe3e0;max-width:60ch}
-main{padding:24px 20px 48px}
-h2{font-size:22px;margin:28px 0 8px;color:var(--ink)}
-h2::after{content:"";display:block;width:36px;height:3px;background:var(--coral);margin-top:8px}
-ol{margin:0;padding-left:1.6em}li{margin:8px 0}li::marker{color:var(--mute);font-size:14px}
-.tips{margin-top:36px;padding:20px;border:1px solid var(--line);border-radius:12px}
-.tips ul{margin:8px 0 0;padding-left:1.2em}
-.bar{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.bar a,.bar button{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--coral);color:#1b1b1b;text-decoration:none;cursor:pointer}
-.bar a.alt{background:transparent;color:#fff;border:1px solid #9cc3bd}
-footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:14px}
-@media print{header{background:none;color:#000;padding:0 0 8px}header p{color:#333}.bar{display:none}main{padding:0}section{break-inside:avoid}}
-</style></head><body>
-<header><div>
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.mark{font:italic 500 26px/1 var(--serif);text-decoration:none}
+header a.link{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.kicker{font:500 15px/1 var(--serif);font-variant-caps:all-small-caps;letter-spacing:.07em;color:var(--red);margin:40px 0 14px}
+h1{font:500 clamp(40px,6vw,72px)/1 var(--serif);letter-spacing:-.03em;margin:0;text-wrap:balance}
+.lead{font:400 20px/1.5 var(--serif);color:var(--mute);margin:20px 0 28px;max-width:34em}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;background:var(--ink);color:#fbf8f2;font:600 16px var(--sans);text-decoration:none;border-radius:2px;margin:0 8px 8px 0}
+.btn.plain{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.grid{columns:2 380px;column-gap:56px;margin-top:48px}
+section{break-inside:avoid;margin-bottom:34px}
+h2{font:500 26px/1.1 var(--serif);margin:0 0 6px;color:var(--cloth);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--rule)}
+li small{font:italic 400 19px/1.3 var(--serif);color:var(--red);font-variant-numeric:oldstyle-nums}
+li p{margin:0;font:400 20px/1.35 var(--serif)}
+.tips{background:#ece7de;padding:28px 30px;margin:16px 0 56px}
+.tips h2{border:0;padding:0;margin-bottom:10px}
+.tips ul{margin:0;padding-left:1.1em}.tips li{display:list-item;border:0;padding:4px 0}
+.cta{border-top:1px solid var(--rule);padding:48px 0 64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.cta p{margin:0;font:400 24px/1.3 var(--serif);max-width:24em}
+@media print{header,.lead .btn,.cta,.actions{display:none}body{background:#fff}.grid{margin-top:20px}}
+</style></head><body><div class="wrap">
+<header><a class="mark" href="index.html">Memento</a><a class="link" href="index.html#e1">Join the waitlist</a></header>
+<p class="kicker">Free from Memento</p>
 <h1>The questions nobody asks at dinner</h1>
-<p>28 questions to ask your parents and grandparents while you’re all at the same table. Pick two or three. You don’t need to get through the list.</p>
-<div class="bar"><a href="questions.pdf">Download the PDF</a><a class="alt" href="index.html">About Memento</a></div>
-</div></header>
-<main><section><h2>Where it started</h2><ol start="1"><li>What did your house smell like when you were a kid?</li><li>Who in your family made you laugh the most, and what did they do?</li><li>What were you punished for that you still think wasn&#x27;t fair?</li><li>What did you want to be when you grew up, and who talked you out of it?</li><li>What was the first thing you bought with your own money?</li></ol></section><section><h2>Leaving home</h2><ol start="6"><li>How old were you when you left home, and what did you take with you?</li><li>What was your first job, and what did it pay?</li><li>Is there a place you lived that we never hear about?</li><li>If you moved to a new country, what did you miss most that first winter?</li><li>Who was the first friend you made on your own?</li></ol></section><section><h2>Love</h2><ol start="11"><li>How did you two really meet? Not the short version.</li><li>What did your parents think of them at first?</li><li>What was your first date, and who paid?</li><li>When did you know?</li></ol></section><section><h2>The hard years</h2><ol start="15"><li>What was the hardest year of your life, and how did you get through it?</li><li>What did you give up that you never told us about?</li><li>Who helped you when nobody else did?</li><li>Is there anything you would do differently, if you could?</li></ol></section><section><h2>Raising us</h2><ol start="19"><li>What do you remember about the day I was born?</li><li>What was I like as a little kid, honestly?</li><li>What were you most scared of when we were small?</li><li>What family rule did you make up on the spot?</li></ol></section><section><h2>Everything else</h2><ol start="23"><li>What song takes you straight back, and to where?</li><li>What recipe lives only in your head?</li><li>What is the best advice anyone ever gave you?</li><li>What do you want your great-grandchildren to know about you?</li><li>What story have you never told anyone in this family?</li><li>What question did you always wish someone would ask you?</li></ol></section>
-<div class="tips"><h2>Five tips</h2><ul><li><b>Ask one question, then stop talking.</b> The pause is where the story starts.</li><li><b>Ask “what happened next?”</b> It works better than a new question.</li><li><b>Start with a photo.</b> An old picture makes it easy to begin.</li><li><b>Don’t correct the dates.</b> Let them tell it their way.</li><li><b>Record it.</b> Put your phone on the table and press record. Their voice is part of the story.</li></ul></div>
-</main>
-<footer>From Memento. We turn the stories your family tells out loud into a printed book.</footer>
-</body></html>
+<p class="lead">28 questions to ask your parents and grandparents. Pick two or three. You don’t need to get through the list.</p>
+<div class="actions"><a class="btn" href="questions.pdf" download>Download the printable PDF</a></div>
+<div class="grid"><section><h2>Where it started</h2><ol><li><small>1</small><p>What did your house smell like when you were a kid?</p></li><li><small>2</small><p>Who in your family made you laugh the most, and what did they do?</p></li><li><small>3</small><p>What were you punished for that you still think wasn’t fair?</p></li><li><small>4</small><p>What did you want to be when you grew up, and who talked you out of it?</p></li><li><small>5</small><p>What was the first thing you bought with your own money?</p></li></ol></section><section><h2>Leaving home</h2><ol><li><small>6</small><p>How old were you when you left home, and what did you take with you?</p></li><li><small>7</small><p>What was your first job, and what did it pay?</p></li><li><small>8</small><p>Is there a place you lived that we never hear about?</p></li><li><small>9</small><p>If you moved to a new country, what did you miss that first winter?</p></li><li><small>10</small><p>Who was the first friend you made on your own?</p></li></ol></section><section><h2>Love</h2><ol><li><small>11</small><p>How did you two really meet? Not the short version.</p></li><li><small>12</small><p>What did your parents think of them at first?</p></li><li><small>13</small><p>What was your first date, and who paid?</p></li><li><small>14</small><p>When did you know?</p></li></ol></section><section><h2>The hard years</h2><ol><li><small>15</small><p>What was the hardest year of your life, and how did you get through it?</p></li><li><small>16</small><p>What did you give up that you never told us about?</p></li><li><small>17</small><p>Who helped you when nobody else did?</p></li><li><small>18</small><p>Is there anything you would do differently, if you could?</p></li></ol></section><section><h2>Raising us</h2><ol><li><small>19</small><p>What do you remember about the day I was born?</p></li><li><small>20</small><p>What was I like as a little kid, honestly?</p></li><li><small>21</small><p>What were you most scared of when we were small?</p></li><li><small>22</small><p>What family rule did you make up on the spot?</p></li></ol></section><section><h2>The little things</h2><ol><li><small>23</small><p>What song takes you straight back, and to where?</p></li><li><small>24</small><p>What recipe lives only in your head?</p></li><li><small>25</small><p>What is the best advice anyone ever gave you?</p></li></ol></section><section><h2>For the family</h2><ol><li><small>26</small><p>What do you want your great-grandchildren to know about you?</p></li><li><small>27</small><p>What story have you never told anyone in this family?</p></li><li><small>28</small><p>What question did you always wish someone would ask you?</p></li></ol></section></div>
+<div class="tips"><h2>Five tips</h2><ul><li><b>Ask one question, then stop talking.</b> The pause is where the story starts.</li><li><b>Ask “what happened next?”</b> It works better than a new question.</li><li><b>Start with a photo.</b> An old picture makes it easy to begin.</li><li><b>Don’t correct the dates.</b> Let them tell it their way.</li><li><b>Record it.</b> Put your phone on the table. Their voice is part of the story.</li></ul></div>
+<div class="cta"><p>Want their answers in a book you can hold, in their own words?</p><a class="btn" href="index.html#e1">Join the Memento waitlist</a></div>
+</div></body></html>
