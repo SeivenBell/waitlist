@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#21392f">
-<title>Memento: a book of your parent’s stories, in their own words</title>
-<meta name="claude:search" content="A waitlist page for Memento, a service that turns stories a parent tells out loud into a printed hardcover book, using only their own words. Warm editorial design on paper: a serif headline, a cloth-bound book with a sample page and the voice recording it came from, a word-for-word proof, sample questions to ask family, a short FAQ and an email sign-up that gives a free list of 28 questions.">
-<meta name="description" content="Your parent tells their stories out loud. Memento turns the recordings into a printed hardcover, using only their words. Get 28 questions nobody asks at dinner, free.">
+<title>Told Out Loud: a book of your parent’s life stories, in their voice</title>
+<meta name="claude:search" content="A waitlist page for Told Out Loud, a service that turns stories a parent tells out loud into a printed hardcover that still sounds like them. Warm editorial design: a photo of an older woman telling a story, a voice-memo card showing a spoken line and how it reads in the book, how it works, a section on tidying words without changing them, sample questions, a short FAQ and an email sign-up that gives a free list of 28 questions.">
+<meta name="description" content="Your parent tells their stories out loud. We turn the recordings into a printed hardcover that still sounds like them: tidied up, never made up. Get 28 questions nobody asks at dinner, free.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Every word in this book is theirs.">
-<meta property="og:description" content="A book of your mom or dad’s life stories, in their own words. Get 28 questions nobody asks at dinner, free.">
+<meta property="og:title" content="A book of their life that still sounds like them.">
+<meta property="og:description" content="A book of your mom or dad’s life stories, in their voice. Get 28 questions nobody asks at dinner, free.">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -39,11 +39,11 @@ header a.link{font-size:15px;font-weight:500;text-decoration:none;border-bottom:
 header a.link:hover{color:var(--red);border-color:var(--red)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(56px,5.5vw,96px);align-items:center;padding:48px 0 96px}
-h1{font-size:clamp(46px,6.2vw,84px);line-height:.97;letter-spacing:-.032em;margin-top:18px}
+.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(56px,5.5vw,96px);align-items:center;padding:28px 0 96px}
+h1{font-size:clamp(44px,4.7vw,68px);line-height:.98;letter-spacing:-.032em;margin-top:18px}
 h1 em{font-weight:400}
-.lead{font:400 clamp(19px,1.55vw,22px)/1.5 var(--serif);color:var(--mute);margin:26px 0 34px;max-width:30em}
-.lead b{font-weight:500;color:var(--ink)}
+.lead{font:400 clamp(19px,1.55vw,22px)/1.5 var(--serif);color:var(--mute);margin:22px 0 30px;max-width:30em}
+.lead b{font-weight:400;color:var(--ink)}
 
 /* sign-up */
 .join{max-width:520px}
@@ -82,78 +82,37 @@ h1 em{font-weight:400}
 .more-q .lang input{flex:1;font:16px var(--sans);min-height:44px;padding:0 12px;border:1px solid #cdc5b6;border-radius:2px;background:#fff}
 .more-q .lang button{min-height:44px;font:600 15px var(--sans);border:0;border-radius:2px;background:var(--ink);color:#fbf8f2;padding:0 16px;cursor:pointer}
 .thanks2{display:none;margin:0;font-size:15px;color:var(--mute)}
-.joined .join form.main,.joined .join>.fine,.joined .join>.err{display:none}
+.ticks{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink)}
+.ticks li{display:flex;align-items:center;gap:7px}
+.ticks li::before{content:"";width:9px;height:5px;border-left:1.5px solid var(--cloth);border-bottom:1.5px solid var(--cloth);transform:rotate(-45deg) translateY(-2px)}
+.joined .join form.main,.joined .join>.fine,.joined .join>.err,.joined .join>.ticks{display:none}
 .joined .join .done{display:block}
 
-/* the book object: an open cloth hardcover on a lit table, built in real 3D */
-.object{position:relative;container-type:inline-size;aspect-ratio:1/.86;isolation:isolate}
-.object::before{content:"";position:absolute;z-index:-1;inset:-7cqw -40vw -15cqw 0;border-radius:3cqw 0 0 3cqw;
- background:linear-gradient(90deg,transparent 52%,rgba(70,52,26,.09) 100%),radial-gradient(75% 65% at 28% 18%,#fbf8f1,#efe9de 55%,#e4dccd)}
-.scene{position:absolute;inset:0;perspective:150cqw;perspective-origin:45% -15%;transform:translate(6cqw,4cqw) scale(1.08);transform-origin:0 0}
-.book{position:absolute;left:4cqw;top:6cqw;width:92cqw;height:60cqw;transform-style:preserve-3d;
- transform:rotateX(36deg) rotateZ(-6deg);transform-origin:50% 55%}
-/* light comes from the upper left, so shadows fall down and to the right */
-.book::before{content:"";position:absolute;inset:8% -6% -6% 4%;border-radius:5cqw;background:rgba(48,34,14,.42);filter:blur(4.6cqw);transform:translate(3cqw,3.5cqw) translateZ(-1cqw)}
-.book::after{content:"";position:absolute;inset:.4cqw -2.2cqw -2.4cqw -1.4cqw;border-radius:1cqw;background:rgba(20,14,6,.55);filter:blur(.5cqw);transform:translate(.5cqw,.6cqw) translateZ(-.9cqw)}
-.board{position:absolute;inset:-.9cqw -1cqw -1.1cqw;border-radius:.4cqw;transform-style:preserve-3d;
- background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 .12cqw,transparent .12cqw .24cqw),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 .12cqw,transparent .12cqw .24cqw),
-  radial-gradient(130% 120% at 22% 0%,#34573f,#21392f 55%,#16261d)}
-.board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.8cqw;transform-origin:50% 100%;transform:rotateX(90deg);border-radius:0 0 .3cqw .3cqw;background:linear-gradient(#1d3127,#0e1912)}
-.board::before{content:"";position:absolute;right:0;top:0;bottom:0;width:.8cqw;transform-origin:100% 50%;transform:rotateY(-90deg);background:#0f1a13}
-/* the page block: what you see of its thickness on the near edge and the fore-edges */
-.edge-b{position:absolute;bottom:0;height:1.8cqw;transform-origin:50% 100%;transform:rotateX(-90deg);
- background:repeating-linear-gradient(0deg,#f3ecde 0 .09cqw,#d3c6ad .09cqw .17cqw)}
-.edge-b.l{left:0;width:50%;clip-path:polygon(0 0,92% 0,100% 100%,0 100%)}
-.edge-b.r{right:0;width:50%;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);filter:brightness(.93)}
-.edge-s{position:absolute;top:0;bottom:0;width:1.8cqw;background:repeating-linear-gradient(90deg,#f3ecde 0 .09cqw,#d3c6ad .09cqw .17cqw)}
-.edge-s.l{left:0;transform-origin:0 50%;transform:rotateY(-90deg)}
-.edge-s.r{right:0;transform-origin:100% 50%;transform:rotateY(90deg);filter:brightness(.85)}
-/* each open leaf rises from its fore-edge, then rolls down into the spine */
-.leaf{position:absolute;top:0;bottom:0;width:42cqw;padding:4.2cqw 3.4cqw 3.4cqw 4.4cqw;color:#221e18;overflow:hidden;
- font:400 1.86cqw/1.56 var(--serif);backface-visibility:hidden}
-.leaf.l{left:0;transform-origin:0 50%;transform:translateZ(1.8cqw) rotateY(-6deg);
- background:linear-gradient(90deg,rgba(255,252,244,.55),rgba(255,255,255,0) 30%,rgba(120,95,55,.06) 100%),linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,0) 40%,rgba(90,70,40,.05)),#fbf7ee}
-.leaf.r{right:0;padding:4.2cqw 4.4cqw 3.4cqw 3.4cqw;transform-origin:100% 50%;transform:translateZ(1.8cqw) rotateY(6deg);
- background:linear-gradient(270deg,rgba(80,60,30,.07),rgba(255,255,255,0) 30%,rgba(255,252,244,.2) 100%),linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,0) 40%,rgba(90,70,40,.06)),#f6f1e7}
-.roll{position:absolute;top:0;bottom:0;width:5.9cqw}
-.valley{position:absolute;top:0;bottom:0;left:44.6cqw;width:2.8cqw;transform:translateZ(.3cqw);background:linear-gradient(90deg,#6e5a3b,#2e2416 50%,#8a7656)}
-.roll.l{left:41.77cqw;transform-origin:0 50%;transform:translateZ(6.2cqw) rotateY(56deg);
- background:linear-gradient(90deg,#f2ebdf,#e6dbc6 45%,#b9a57f 80%,#6e5a3b)}
-.roll.r{right:41.77cqw;transform-origin:100% 50%;transform:translateZ(6.2cqw) rotateY(-56deg);
- background:linear-gradient(270deg,#f7f2e8,#efe7d7 50%,#d1c2a2 82%,#8a7656)}
-.leaf::after,.roll::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:multiply;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
-/* satin ribbon laid on the right page, over its edge and onto the table */
-.ribbon{position:absolute;left:1.6cqw;top:0;width:.85cqw;height:100%;
- background:linear-gradient(90deg,#5e1d12,#9a3a26 40%,#b04c36 55%,#7a2717);box-shadow:.3cqw .2cqw .45cqw rgba(60,30,10,.22)}
-.tail{position:absolute;left:51.7cqw;bottom:0;width:.85cqw;height:6cqw;transform-style:preserve-3d;transform-origin:50% 100%;transform:translateZ(6.1cqw) rotateX(84deg);background:linear-gradient(0deg,#8a2e1b,#5e1d12)}
-.tail::after{content:"";position:absolute;left:0;top:100%;width:100%;height:4cqw;transform-origin:50% 0;transform:rotateX(-84deg);background:linear-gradient(#6e2415,#8a2e1b);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
-.leaf.l::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 58%,rgba(255,255,255,.38) 82%,rgba(110,85,45,.12) 100%)}
-.leaf.r::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,transparent 62%,rgba(255,255,255,.14) 84%,rgba(110,85,45,.10) 100%)}
-.run{display:flex;justify-content:space-between;font:500 1.5cqw/1 var(--serif);font-variant-caps:all-small-caps;letter-spacing:.09em;color:#7a7264;margin-bottom:3cqw}
-.leaf h3{font-size:3.7cqw;line-height:1.05;margin:0 0 1.7cqw;letter-spacing:-.012em}
-.leaf p{margin:0 0 1.3cqw;hyphens:auto}
-.leaf.r p{hyphens:manual}
-.leaf.l p:first-of-type::first-letter{float:left;font:500 6.2cqw/.8 var(--serif);padding:.45cqw .25cqw 0 0;color:var(--cloth)}
-.leaf .pull{hyphens:none;font:italic 400 2.75cqw/1.3 var(--serif);color:var(--cloth);margin:2cqw 0 1.9cqw;padding-left:1.6cqw;border-left:.22cqw solid var(--foil)}
-.leaf .folio{position:absolute;bottom:2.8cqw;font:400 1.5cqw/1 var(--serif);color:#7a7264}
-.leaf.l .folio{left:4.4cqw}.leaf.r .folio{right:4.4cqw}
-mark{color:inherit;background:linear-gradient(#f2cdbf,#f2cdbf) no-repeat 0 88%/100% 38%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.memo{position:absolute;right:-2cqw;bottom:-7cqw;width:min(290px,50%);background:#fff;color:#1d1b17;border-radius:12px;padding:15px 17px;
- box-shadow:0 1px 1px rgba(0,0,0,.1),4px 8px 16px -6px rgba(30,22,10,.24),18px 34px 50px -28px rgba(30,22,10,.45)}
-.memo .top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+/* the photo: a real moment, with the recording and the page it became */
+.object{position:relative;margin:0}
+.photo{position:relative;aspect-ratio:1/1.02;overflow:hidden;border-radius:2px;background:#cfc6b6;
+ box-shadow:0 1px 2px rgba(30,22,10,.1),0 46px 80px -46px rgba(30,22,10,.55)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 32%;display:block;filter:saturate(.88) contrast(1.04) sepia(.05)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(200deg,rgba(255,236,206,.10),transparent 45%),linear-gradient(0deg,rgba(28,20,10,.22),transparent 38%)}
+.memo{position:absolute;left:-56px;bottom:48px;width:min(318px,56%);background:var(--paper);color:#1d1b17;border-radius:3px;padding:16px 18px 17px;
+ box-shadow:0 1px 0 rgba(30,22,10,.08),0 2px 6px -2px rgba(30,22,10,.14),0 26px 48px -22px rgba(30,22,10,.42)}
+.memo .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.memo .top>span:first-child{display:flex;align-items:center;gap:7px}
 .memo b{font-weight:600}
-.memo .time{color:#6f685c;font-variant-numeric:tabular-nums}
+.memo .time{color:#6f685c;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wave{position:relative;margin:12px 0 10px}
-.bars{display:flex;align-items:center;gap:2.5px;height:40px}
-.bars span{flex:1;background:#2a2722;border-radius:2px}
+.bars{display:flex;align-items:center;gap:2px;height:26px}
+.bars span{flex:1;background:#3a362f;border-radius:1px}
 .bars span.p{background:#ddd7cc}
 .bars span.h{background:var(--rec)}
 .head{position:absolute;top:-4px;bottom:-4px;left:70%;width:2px;background:var(--rec);border-radius:2px}
-.memo small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--red);font-weight:600;margin-bottom:4px}
+.memo small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-bottom:4px;color:var(--red)}
 .rec{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:none}
-.memo p{margin:0;font:italic 15px/1.4 var(--serif);color:#3b3730;border-top:1px solid #eee9e0;padding-top:9px}
-.note-s{position:absolute;left:4cqw;top:-3.5cqw;font:500 13px/1 var(--serif);font-variant-caps:all-small-caps;letter-spacing:.08em;color:#7a7264}
+.memo .said{margin:0;font:400 14.5px/1.4 var(--sans);color:#6a6458}
+.memo .pg{margin-top:2px;padding-top:12px;border-top:1px solid #e9e2d5}
+.memo .pg small{display:block;margin-bottom:6px;color:#7a7264;font:500 13px/1 var(--serif);font-variant-caps:all-small-caps;letter-spacing:.07em}
+.memo .pg p{margin:0;font:italic 400 18px/1.35 var(--serif);color:#1d1b17;letter-spacing:-.005em}
 
 /* sections */
 section.block{padding:104px 0}
@@ -178,12 +137,14 @@ h2{font-size:clamp(34px,4.2vw,56px);line-height:1.02;letter-spacing:-.026em}
 .wfw h2{max-width:15em;margin-top:14px}
 .wfw .intro{color:#b9c2b4}
 .tx{margin:56px 0 0;font:400 clamp(28px,3.6vw,48px)/1.28 var(--serif);letter-spacing:-.018em;max-width:24em}
+.tx.sm{font-size:clamp(22px,2.6vw,34px);margin-top:48px}
+.tx.sm+.tx{margin-top:36px}
 .tx del{text-decoration:line-through 2px #e2735c;color:#9fae9f}
 .tx .t{display:block;font:500 13px var(--sans);letter-spacing:.02em;color:#b9c2b4;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .arrow{display:flex;align-items:center;gap:14px;margin:30px 0;color:var(--foil);font:500 13px var(--sans)}
 .arrow::before{content:"";width:56px;height:1px;background:var(--foil)}
-.result{background:var(--paper);color:#1f1c17;padding:30px 34px;max-width:720px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);
- background-image:linear-gradient(90deg,rgba(60,45,20,.07),transparent 6%)}
+.result{background:var(--paper);color:#1f1c17;padding:30px 34px;max-width:900px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);
+ }
 .result small{display:block;font:500 13px var(--serif);font-variant-caps:all-small-caps;letter-spacing:.07em;color:#6f685c;margin-bottom:10px}
 .result p{margin:0;font:400 clamp(21px,2vw,27px)/1.45 var(--serif)}
 .wfw .note{margin:26px 0 0;color:#b9c2b4;font-size:15px;max-width:42em}
@@ -219,10 +180,11 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 4
 footer p{margin:0}
 footer .r{text-align:right}
 
-@media(min-width:961px){.object{margin-right:-3vw}}
+@media(min-width:961px){.object{margin:0 -1vw 0 0}}
 @media(max-width:960px){
  .hero{grid-template-columns:minmax(0,1fr);gap:56px;padding:24px 0 80px}
  .object{max-width:560px;width:100%;margin:0 auto}
+ .memo{left:-20px}
  .qs,.faq,.end .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
  .side{position:static}
  section.block{padding:72px 0}
@@ -234,12 +196,10 @@ footer .r{text-align:right}
  .wrap{padding:0 20px}
  header a.link{font-size:14px}
  .join form.main{flex-direction:column;gap:6px;padding:6px}
- .object{aspect-ratio:auto;padding:0 0 28px;margin:0 -20px;width:calc(100% + 40px);max-width:none;overflow:clip}
- .object::before{inset:0 0 -2cqw 0;border-radius:0}
- .scene{position:relative;inset:auto;height:70cqw;transform:scale(.88);transform-origin:50% 0}
- .book{top:10cqw}
- .memo{position:relative;left:auto;right:auto;bottom:auto;margin:-7cqw 16px 0 auto;width:72%}
- .note-s{top:auto;bottom:6px;left:20px}
+ .object{margin:0 -20px;width:calc(100% + 40px);max-width:none}
+ .photo{aspect-ratio:4/5;border-radius:0}
+ .photo img{object-position:68% 30%}
+ .memo{position:relative;left:auto;bottom:auto;margin:-118px 16px 0 auto;width:86%}
  .hero{padding-bottom:36px}
  #how{padding-top:56px}
  .result{padding:22px 22px}
@@ -260,15 +220,15 @@ footer .r{text-align:right}
 
 <div class="wrap">
 <header>
- <a class="mark" href="#top" id="top"><span class="brand">Memento</span></a>
+ <a class="mark" href="#top" id="top"><span class="brand">Told Out Loud</span></a>
  <a class="link" href="#e1" data-focus>Get the free questions</a>
 </header>
 
 <section class="hero">
  <div>
-  <p class="kicker">A book of your mom or dad’s life stories</p>
-  <h1>Every word in this book is <em>theirs.</em></h1>
-  <p class="lead">They tell their stories out loud, a few minutes at a time. We’ll turn the recordings into a printed hardcover, using only their words. <b>It won’t be ready for Christmas. The questions are.</b></p>
+  <p class="kicker">Life stories, told out loud</p>
+  <h1>A book of their life that still sounds like <em>them.</em></h1>
+  <p class="lead">They tell their stories out loud, a few minutes at a time. We tidy the recordings into a printed hardcover that keeps their voice. <b>While we build it, get the 28 questions nobody asks at dinner, free for this Christmas.</b></p>
 
   <div class="join">
    <form class="main" novalidate>
@@ -278,7 +238,8 @@ footer .r{text-align:right}
     <button type="submit">Get the 28 questions</button>
    </form>
    <p class="err" id="err1" role="alert"></p>
-   <p class="fine">Free, right away: <em>The questions nobody asks at dinner</em>. Then <span class="brand">Memento</span> will email you when early access opens. Unsubscribe any time. <a href="#who">Who we are</a>.</p>
+   <p class="fine">Free, right away. Then we’ll email you when early access opens. Unsubscribe any time. <a href="#who">Who we are</a>.</p>
+   <ul class="ticks"><li>They just talk. No writing.</li><li>You read every chapter before it prints.</li><li>No price yet. The waitlist hears it first.</li></ul>
    <div class="done" tabindex="-1">
     <h3>You’re on the list.</h3>
     <p>Pick two or three questions for your next family dinner, and press record.</p>
@@ -303,36 +264,21 @@ footer .r{text-align:right}
   </div>
  </div>
 
- <div class="object" role="img" aria-label="An example Memento book: an open green cloth hardcover at the chapter The coat, and the voice recording one of its sentences came from">
-  <span class="note-s">Example page from a made-up family</span>
-  <div class="scene" aria-hidden="true"><div class="book">
-   <div class="board"></div>
-   <div class="edge-b l"></div><div class="edge-b r"></div><div class="edge-s l"></div><div class="edge-s r"></div>
-   <article class="leaf l">
-    <div class="run"><span>Chapter three</span></div>
-    <h3>The coat</h3>
-    <p>We had one coat between the three of us, a grey one with a fur collar that had been my mother’s. <mark>Whoever woke up first got to be warm.</mark> So I learned to wake up at five. I still do.</p>
-    <p>My sister says that isn’t true. She says she always let me have it. You can ask her, but I remember the cold.</p>
-    <div class="folio">42</div>
-   </article>
-   <div class="valley"></div><div class="roll l"></div><div class="roll r"></div>
-   <article class="leaf r">
-    <div class="run"><span></span><span>Lida, in her own words</span></div>
-    <p>When I left for Toronto, my mother put the coat in my suitcase when I wasn’t looking. I found it at the airport and cried like a little girl.</p>
-    <p class="pull">“It doesn’t fit anybody now, and nobody is allowed to throw it out.”</p>
-    <p>Ask your father about the collar. He tried to fix it once with glue.</p>
-    <div class="folio">43</div>
-    <i class="ribbon"></i>
-   </article>
-   <i class="tail"></i>
-  </div></div>
-  <div class="memo" aria-hidden="true">
-   <div class="top"><b>Mom, the coat story</b><span class="time">06:03</span></div>
-   <div class="wave"><div class="bars" id="bars"></div><i class="head"></i></div>
-   <small><span class="rec"></span>At 04:12 she said</small>
-   <p>Whoever woke up first got to be warm.</p>
+ <figure class="object">
+  <div class="photo">
+   <img src="https://images.unsplash.com/photo-1685608625845-184d982f3f69?auto=format&amp;fit=crop&amp;w=1100&amp;q=72"
+    srcset="https://images.unsplash.com/photo-1685608625845-184d982f3f69?auto=format&amp;fit=crop&amp;w=700&amp;q=72 700w,
+            https://images.unsplash.com/photo-1685608625845-184d982f3f69?auto=format&amp;fit=crop&amp;w=1100&amp;q=72 1100w,
+            https://images.unsplash.com/photo-1685608625845-184d982f3f69?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w"
+    sizes="(max-width:560px) 100vw,(max-width:960px) 560px,600px" width="1100" height="733" fetchpriority="high"
+    alt="An older woman in a striped sweater laughs as she tells a story over a cup of tea">
   </div>
- </div>
+  <div class="memo" role="img" aria-label="Example: Mom's 6 minute recording of the coat story, and the line it became on page 42 of the book: Whoever woke up first got to be warm. So I learned to wake up at five.">
+   <div class="top" aria-hidden="true"><span><span class="rec"></span><b>Mom, the coat story</b></span><span class="time">04:12 / 06:03</span></div>
+   <div class="wave" aria-hidden="true"><div class="bars" id="bars"></div><i class="head"></i></div>
+   <div class="pg" aria-hidden="true"><small>In the book, page 42</small><p>“Whoever woke up first got to be warm. So I learned to wake up at five.”</p></div>
+  </div>
+ </figure>
 </section>
 </div>
 
@@ -342,7 +288,7 @@ footer .r{text-align:right}
  <h2 style="margin-top:14px">Three steps. Most of it is just talking.</h2>
  <div class="steps">
   <div class="step"><div class="n"><b>1</b></div><h3>They talk</h3><p>Your parent records a story on a phone whenever a memory comes back. Five minutes is plenty.</p></div>
-  <div class="step"><div class="n"><b>2</b></div><h3>We write it down</h3><p>Each recording becomes a chapter in their own words. You read it first and fix anything that’s off.</p></div>
+  <div class="step"><div class="n"><b>2</b></div><h3>We write it up</h3><p>Each recording becomes a chapter that still sounds like them. You read it first and fix anything that’s off.</p></div>
   <div class="step"><div class="n"><b>3</b></div><h3>You hold the book</h3><p>A printed, bound book of their stories, for the shelf, or one for everyone in the family.</p></div>
  </div>
 </section>
@@ -350,13 +296,14 @@ footer .r{text-align:right}
 
 <section class="wfw">
  <div class="wrap">
-  <p class="kicker">Word for word</p>
-  <h2>If they didn’t say it, it isn’t in the book.</h2>
-  <p class="intro">Ghostwritten memoirs polish a parent’s voice into someone else’s prose. We keep their sentences, their jokes and the way they tell it.</p>
-  <p class="tx"><span class="t"><span class="rec"></span>The recording, 04:12</span><del>…and</del> whoever woke up first got to be warm. So I learned<del>, you know,</del> to wake up at five. I still do.</p>
+  <p class="kicker">In their voice</p>
+  <h2>Tidied up, never made up.</h2>
+  <p class="intro">A ghostwriter turns a parent’s voice into someone else’s prose. We don’t. We clean up the speech and put the stories in order, but we never add a memory or change what happened.</p>
+  <p class="tx sm"><span class="t"><span class="rec"></span>Tuesday’s recording, 01:40</span>We had one good coat<del>. One. Uh,</del> for the three of us.</p>
+  <p class="tx"><span class="t"><span class="rec"></span>Friday’s recording, 04:12</span><del>…and, um,</del> whoever woke up first<del>, they</del> got to be warm. So I learned<del>, you know,</del> to wake up at five. I still do.</p>
   <div class="arrow">Becomes</div>
-  <div class="result"><small>The book, page 42</small><p>Whoever woke up first got to be warm. So I learned to wake up at five. I still do.</p></div>
-  <p class="note">We take out the “um”s, the “you know”s and the false starts, and add capitals and full stops. That’s all. You read every chapter before it prints.</p>
+  <div class="result"><small>The book, page 42</small><p>We had one good coat for the three of us. Whoever woke up first got to be warm. So I learned to wake up at five. I still do.</p></div>
+  <p class="note">We take out the “um”s and false starts, join pieces told on different days, and smooth a sentence where it trips. What happened, who was there and how it felt stay theirs. You read every chapter before it prints.</p>
  </div>
 </section>
 
@@ -379,7 +326,7 @@ footer .r{text-align:right}
 <section class="block faq" id="faq">
  <div><p class="kicker">Questions</p><h2 style="margin-top:14px">Before you sign up</h2></div>
  <div>
-  <details><summary>Is this AI?</summary><p>Partly. AI turns the recordings into text and helps put the stories in order. It never adds a sentence they didn’t say, and you check every chapter before it prints.</p></details>
+  <details><summary>Is this AI?</summary><p>Partly. AI turns the recordings into text and helps tidy and order the stories. It doesn’t invent memories or change what happened, and you read every chapter before it prints.</p></details>
   <details><summary>My parent doesn’t like apps.</summary><p>That’s who we’re building it for. We’re testing the simplest ways for a parent to record, and we’ll ask what works for yours. Tell us who’d be telling the stories after you sign up.</p></details>
   <details><summary>How much will it cost?</summary><p>We haven’t set a price yet. People on the waitlist hear it first.</p></details>
   <details><summary>When can we start?</summary><p>We’re starting with a small group of test families. Waitlist families get the next invitations, in the order they joined.</p></details>
@@ -401,7 +348,7 @@ footer .r{text-align:right}
     <button type="submit">Get the 28 questions</button>
    </form>
    <p class="err" id="err2" role="alert"></p>
-   <p class="fine">Free list right away. Then <span class="brand">Memento</span> will email you when early access opens. Unsubscribe any time. <a href="#who">Who we are</a>.</p>
+   <p class="fine">Free list right away. Then <span class="brand">Told Out Loud</span> will email you when early access opens. Unsubscribe any time. <a href="#who">Who we are</a>.</p>
    <div class="done" tabindex="-1">
     <h3>You’re on the list.</h3>
     <p>Your 28 questions are ready.</p>
@@ -413,8 +360,8 @@ footer .r{text-align:right}
 
 <div class="wrap">
 <footer id="who">
- <p><span class="brand">Memento</span> is made by OWNER_NAME in Ontario, Canada. MAILING_ADDRESS. <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
- <p class="r">We use your email only for the question list and <span class="brand">Memento</span> news. We never sell or share it.</p>
+ <p><span class="brand">Told Out Loud</span> is made by OWNER_NAME in Ontario, Canada. MAILING_ADDRESS. <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></p>
+ <p class="r">We use your email only for the question list and <span class="brand">Told Out Loud</span> news. We never sell or share it. Photo by <a href="https://unsplash.com/photos/wLXJ1Q-_S88" rel="noopener">Age Cymru on Unsplash</a>.</p>
 </footer>
 </div>
 
