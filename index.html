@@ -39,7 +39,7 @@ header a.link{font-size:15px;font-weight:500;text-decoration:none;border-bottom:
 header a.link:hover{color:var(--red);border-color:var(--red)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:48px 0 96px}
+.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(56px,5.5vw,96px);align-items:center;padding:48px 0 96px}
 h1{font-size:clamp(46px,6.2vw,84px);line-height:.97;letter-spacing:-.032em;margin-top:18px}
 h1 em{font-weight:400}
 .lead{font:400 clamp(19px,1.55vw,22px)/1.5 var(--serif);color:var(--mute);margin:26px 0 34px;max-width:30em}
@@ -85,30 +85,62 @@ h1 em{font-weight:400}
 .joined .join form.main,.joined .join>.fine,.joined .join>.err{display:none}
 .joined .join .done{display:block}
 
-/* the book object */
-.object{position:relative;height:560px}
-.cover{position:absolute;top:0;right:0;width:56%;height:84%;border-radius:3px 8px 8px 3px;transform:rotate(1deg);
- background:radial-gradient(120% 90% at 70% 20%,var(--cloth2),var(--cloth) 70%);box-shadow:var(--lift);
- display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:72px 0 0 36%;color:var(--foil);text-align:center}
-.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:16px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(255,255,255,.08) 60%,rgba(0,0,0,.22))}
-.cover::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.09;mix-blend-mode:screen;pointer-events:none;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.cover b{font:italic 400 34px/1 var(--serif);text-shadow:0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,255,255,.12)}
-.cover i{width:40px;height:1px;background:var(--foil);opacity:.55}
-.cover span{font:500 13px/1.3 var(--serif);font-variant-caps:all-small-caps;letter-spacing:.09em;text-shadow:0 1px 0 rgba(0,0,0,.4)}
-.edge{position:absolute;top:calc(0% + 6px);right:-5px;width:7px;height:calc(84% - 12px);transform:rotate(1deg);transform-origin:right top;
- background:repeating-linear-gradient(#f1ebdf 0 1px,#d8cfbe 1px 2px);border-radius:0 3px 3px 0}
-.page{position:absolute;top:64px;left:0;width:66%;padding:34px 36px 24px;transform:rotate(-.8deg);color:#1f1c17;box-shadow:var(--lift);
- background:linear-gradient(90deg,rgba(60,45,20,.08),transparent 8%),var(--paper)}
-.run{display:flex;justify-content:space-between;font:500 13px var(--serif);font-variant-caps:all-small-caps;letter-spacing:.07em;color:#6f685c;margin-bottom:22px}
-.page h3{font-size:31px;margin-bottom:14px;letter-spacing:-.012em}
-.page p{font:400 16.5px/1.62 var(--serif);margin:0 0 12px;hyphens:auto}
-.page p:first-of-type::first-letter{float:left;font:500 58px/.82 var(--serif);padding:5px 6px 0 0;color:var(--cloth)}
-@supports (initial-letter:2){.page p:first-of-type::first-letter{float:none;initial-letter:2;padding:0;margin-right:.02em;font-size:inherit;line-height:inherit}}
+/* the book object: an open cloth hardcover on a lit table, built in real 3D */
+.object{position:relative;container-type:inline-size;aspect-ratio:1/.86;isolation:isolate}
+.object::before{content:"";position:absolute;z-index:-1;inset:-7cqw -40vw -15cqw 0;border-radius:3cqw 0 0 3cqw;
+ background:linear-gradient(90deg,transparent 52%,rgba(70,52,26,.09) 100%),radial-gradient(75% 65% at 28% 18%,#fbf8f1,#efe9de 55%,#e4dccd)}
+.scene{position:absolute;inset:0;perspective:150cqw;perspective-origin:45% -15%;transform:translate(6cqw,4cqw) scale(1.08);transform-origin:0 0}
+.book{position:absolute;left:4cqw;top:6cqw;width:92cqw;height:60cqw;transform-style:preserve-3d;
+ transform:rotateX(36deg) rotateZ(-6deg);transform-origin:50% 55%}
+/* light comes from the upper left, so shadows fall down and to the right */
+.book::before{content:"";position:absolute;inset:8% -6% -6% 4%;border-radius:5cqw;background:rgba(48,34,14,.42);filter:blur(4.6cqw);transform:translate(3cqw,3.5cqw) translateZ(-1cqw)}
+.book::after{content:"";position:absolute;inset:.4cqw -2.2cqw -2.4cqw -1.4cqw;border-radius:1cqw;background:rgba(20,14,6,.55);filter:blur(.5cqw);transform:translate(.5cqw,.6cqw) translateZ(-.9cqw)}
+.board{position:absolute;inset:-.9cqw -1cqw -1.1cqw;border-radius:.4cqw;transform-style:preserve-3d;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 .12cqw,transparent .12cqw .24cqw),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 .12cqw,transparent .12cqw .24cqw),
+  radial-gradient(130% 120% at 22% 0%,#34573f,#21392f 55%,#16261d)}
+.board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.8cqw;transform-origin:50% 100%;transform:rotateX(90deg);border-radius:0 0 .3cqw .3cqw;background:linear-gradient(#1d3127,#0e1912)}
+.board::before{content:"";position:absolute;right:0;top:0;bottom:0;width:.8cqw;transform-origin:100% 50%;transform:rotateY(-90deg);background:#0f1a13}
+/* the page block: what you see of its thickness on the near edge and the fore-edges */
+.edge-b{position:absolute;bottom:0;height:1.8cqw;transform-origin:50% 100%;transform:rotateX(-90deg);
+ background:repeating-linear-gradient(0deg,#f3ecde 0 .09cqw,#d3c6ad .09cqw .17cqw)}
+.edge-b.l{left:0;width:50%;clip-path:polygon(0 0,92% 0,100% 100%,0 100%)}
+.edge-b.r{right:0;width:50%;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);filter:brightness(.93)}
+.edge-s{position:absolute;top:0;bottom:0;width:1.8cqw;background:repeating-linear-gradient(90deg,#f3ecde 0 .09cqw,#d3c6ad .09cqw .17cqw)}
+.edge-s.l{left:0;transform-origin:0 50%;transform:rotateY(-90deg)}
+.edge-s.r{right:0;transform-origin:100% 50%;transform:rotateY(90deg);filter:brightness(.85)}
+/* each open leaf rises from its fore-edge, then rolls down into the spine */
+.leaf{position:absolute;top:0;bottom:0;width:42cqw;padding:4.2cqw 3.4cqw 3.4cqw 4.4cqw;color:#221e18;overflow:hidden;
+ font:400 1.86cqw/1.56 var(--serif);backface-visibility:hidden}
+.leaf.l{left:0;transform-origin:0 50%;transform:translateZ(1.8cqw) rotateY(-6deg);
+ background:linear-gradient(90deg,rgba(255,252,244,.55),rgba(255,255,255,0) 30%,rgba(120,95,55,.06) 100%),linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,0) 40%,rgba(90,70,40,.05)),#fbf7ee}
+.leaf.r{right:0;padding:4.2cqw 4.4cqw 3.4cqw 3.4cqw;transform-origin:100% 50%;transform:translateZ(1.8cqw) rotateY(6deg);
+ background:linear-gradient(270deg,rgba(80,60,30,.07),rgba(255,255,255,0) 30%,rgba(255,252,244,.2) 100%),linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,0) 40%,rgba(90,70,40,.06)),#f6f1e7}
+.roll{position:absolute;top:0;bottom:0;width:5.9cqw}
+.valley{position:absolute;top:0;bottom:0;left:44.6cqw;width:2.8cqw;transform:translateZ(.3cqw);background:linear-gradient(90deg,#6e5a3b,#2e2416 50%,#8a7656)}
+.roll.l{left:41.77cqw;transform-origin:0 50%;transform:translateZ(6.2cqw) rotateY(56deg);
+ background:linear-gradient(90deg,#f2ebdf,#e6dbc6 45%,#b9a57f 80%,#6e5a3b)}
+.roll.r{right:41.77cqw;transform-origin:100% 50%;transform:translateZ(6.2cqw) rotateY(-56deg);
+ background:linear-gradient(270deg,#f7f2e8,#efe7d7 50%,#d1c2a2 82%,#8a7656)}
+.leaf::after,.roll::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+/* satin ribbon laid on the right page, over its edge and onto the table */
+.ribbon{position:absolute;left:1.6cqw;top:0;width:.85cqw;height:100%;
+ background:linear-gradient(90deg,#5e1d12,#9a3a26 40%,#b04c36 55%,#7a2717);box-shadow:.3cqw .2cqw .45cqw rgba(60,30,10,.22)}
+.tail{position:absolute;left:51.7cqw;bottom:0;width:.85cqw;height:6cqw;transform-style:preserve-3d;transform-origin:50% 100%;transform:translateZ(6.1cqw) rotateX(84deg);background:linear-gradient(0deg,#8a2e1b,#5e1d12)}
+.tail::after{content:"";position:absolute;left:0;top:100%;width:100%;height:4cqw;transform-origin:50% 0;transform:rotateX(-84deg);background:linear-gradient(#6e2415,#8a2e1b);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.leaf.l::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 58%,rgba(255,255,255,.38) 82%,rgba(110,85,45,.12) 100%)}
+.leaf.r::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,transparent 62%,rgba(255,255,255,.14) 84%,rgba(110,85,45,.10) 100%)}
+.run{display:flex;justify-content:space-between;font:500 1.5cqw/1 var(--serif);font-variant-caps:all-small-caps;letter-spacing:.09em;color:#7a7264;margin-bottom:3cqw}
+.leaf h3{font-size:3.7cqw;line-height:1.05;margin:0 0 1.7cqw;letter-spacing:-.012em}
+.leaf p{margin:0 0 1.3cqw;hyphens:auto}
+.leaf.r p{hyphens:manual}
+.leaf.l p:first-of-type::first-letter{float:left;font:500 6.2cqw/.8 var(--serif);padding:.45cqw .25cqw 0 0;color:var(--cloth)}
+.leaf .pull{hyphens:none;font:italic 400 2.75cqw/1.3 var(--serif);color:var(--cloth);margin:2cqw 0 1.9cqw;padding-left:1.6cqw;border-left:.22cqw solid var(--foil)}
+.leaf .folio{position:absolute;bottom:2.8cqw;font:400 1.5cqw/1 var(--serif);color:#7a7264}
+.leaf.l .folio{left:4.4cqw}.leaf.r .folio{right:4.4cqw}
 mark{color:inherit;background:linear-gradient(#f2cdbf,#f2cdbf) no-repeat 0 88%/100% 38%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.folio{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid #ece5d8;font-size:12px;color:#6f685c}
-.memo{position:absolute;right:4%;bottom:0;width:min(300px,60%);background:#fff;color:#1d1b17;border-radius:12px;padding:15px 17px;transform:rotate(.6deg);
- box-shadow:0 1px 1px rgba(0,0,0,.12),0 6px 14px -6px rgba(30,22,10,.25),0 30px 50px -30px rgba(30,22,10,.5)}
+.memo{position:absolute;right:-2cqw;bottom:-7cqw;width:min(290px,50%);background:#fff;color:#1d1b17;border-radius:12px;padding:15px 17px;
+ box-shadow:0 1px 1px rgba(0,0,0,.1),4px 8px 16px -6px rgba(30,22,10,.24),18px 34px 50px -28px rgba(30,22,10,.45)}
 .memo .top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
 .memo b{font-weight:600}
 .memo .time{color:#6f685c;font-variant-numeric:tabular-nums}
@@ -121,7 +153,7 @@ mark{color:inherit;background:linear-gradient(#f2cdbf,#f2cdbf) no-repeat 0 88%/1
 .memo small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--red);font-weight:600;margin-bottom:4px}
 .rec{width:8px;height:8px;border-radius:50%;background:var(--rec);flex:none}
 .memo p{margin:0;font:italic 15px/1.4 var(--serif);color:#3b3730;border-top:1px solid #eee9e0;padding-top:9px}
-.note-s{position:absolute;left:0;bottom:-30px;font-size:12px;color:var(--mute)}
+.note-s{position:absolute;left:4cqw;top:-3.5cqw;font:500 13px/1 var(--serif);font-variant-caps:all-small-caps;letter-spacing:.08em;color:#7a7264}
 
 /* sections */
 section.block{padding:104px 0}
@@ -187,6 +219,7 @@ footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 4
 footer p{margin:0}
 footer .r{text-align:right}
 
+@media(min-width:961px){.object{margin-right:-3vw}}
 @media(max-width:960px){
  .hero{grid-template-columns:minmax(0,1fr);gap:56px;padding:24px 0 80px}
  .object{max-width:560px;width:100%;margin:0 auto}
@@ -201,13 +234,14 @@ footer .r{text-align:right}
  .wrap{padding:0 20px}
  header a.link{font-size:14px}
  .join form.main{flex-direction:column;gap:6px;padding:6px}
- .object{height:auto;padding-bottom:36px}
- .cover,.edge{display:none}
- .page{position:relative;top:0;width:100%;padding:26px 22px 18px;transform:rotate(-.5deg)}
- .page h3{font-size:26px}
- .page p{font-size:15px}
- .memo{position:relative;right:auto;margin:14px 0 0 auto;width:86%}
- .note-s{bottom:0}
+ .object{aspect-ratio:auto;padding:0 0 28px;margin:0 -20px;width:calc(100% + 40px);max-width:none;overflow:clip}
+ .object::before{inset:0 0 -2cqw 0;border-radius:0}
+ .scene{position:relative;inset:auto;height:70cqw;transform:scale(.88);transform-origin:50% 0}
+ .book{top:10cqw}
+ .memo{position:relative;left:auto;right:auto;bottom:auto;margin:-7cqw 16px 0 auto;width:72%}
+ .note-s{top:auto;bottom:6px;left:20px}
+ .hero{padding-bottom:36px}
+ #how{padding-top:56px}
  .result{padding:22px 22px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -269,23 +303,35 @@ footer .r{text-align:right}
   </div>
  </div>
 
- <div class="object" role="img" aria-label="An example Memento book: a green cloth hardcover titled Lida, an open page titled The coat, and the voice recording one of its sentences came from">
-  <div class="cover" aria-hidden="true"><b>Lida</b><i></i><span>In her own words</span></div>
-  <div class="edge" aria-hidden="true"></div>
-  <article class="page" aria-hidden="true">
-   <div class="run"><span>Lida, in her own words</span><span>Chapter three</span></div>
-   <h3>The coat</h3>
-   <p>We had one coat between the three of us, a grey one with a fur collar that had been my mother’s. <mark>Whoever woke up first got to be warm.</mark> So I learned to wake up at five. I still do.</p>
-   <p>My sister says that isn’t true. She says she always let me have it. You can ask her, but I remember the cold.</p>
-   <div class="folio"><span>From a six-minute recording</span><span>43</span></div>
-  </article>
+ <div class="object" role="img" aria-label="An example Memento book: an open green cloth hardcover at the chapter The coat, and the voice recording one of its sentences came from">
+  <span class="note-s">Example page from a made-up family</span>
+  <div class="scene" aria-hidden="true"><div class="book">
+   <div class="board"></div>
+   <div class="edge-b l"></div><div class="edge-b r"></div><div class="edge-s l"></div><div class="edge-s r"></div>
+   <article class="leaf l">
+    <div class="run"><span>Chapter three</span></div>
+    <h3>The coat</h3>
+    <p>We had one coat between the three of us, a grey one with a fur collar that had been my mother’s. <mark>Whoever woke up first got to be warm.</mark> So I learned to wake up at five. I still do.</p>
+    <p>My sister says that isn’t true. She says she always let me have it. You can ask her, but I remember the cold.</p>
+    <div class="folio">42</div>
+   </article>
+   <div class="valley"></div><div class="roll l"></div><div class="roll r"></div>
+   <article class="leaf r">
+    <div class="run"><span></span><span>Lida, in her own words</span></div>
+    <p>When I left for Toronto, my mother put the coat in my suitcase when I wasn’t looking. I found it at the airport and cried like a little girl.</p>
+    <p class="pull">“It doesn’t fit anybody now, and nobody is allowed to throw it out.”</p>
+    <p>Ask your father about the collar. He tried to fix it once with glue.</p>
+    <div class="folio">43</div>
+    <i class="ribbon"></i>
+   </article>
+   <i class="tail"></i>
+  </div></div>
   <div class="memo" aria-hidden="true">
    <div class="top"><b>Mom, the coat story</b><span class="time">06:03</span></div>
    <div class="wave"><div class="bars" id="bars"></div><i class="head"></i></div>
    <small><span class="rec"></span>At 04:12 she said</small>
    <p>Whoever woke up first got to be warm.</p>
   </div>
-  <span class="note-s">Example page from a made-up family</span>
  </div>
 </section>
 </div>
@@ -309,7 +355,7 @@ footer .r{text-align:right}
   <p class="intro">Ghostwritten memoirs polish a parent’s voice into someone else’s prose. We keep their sentences, their jokes and the way they tell it.</p>
   <p class="tx"><span class="t"><span class="rec"></span>The recording, 04:12</span><del>…and</del> whoever woke up first got to be warm. So I learned<del>, you know,</del> to wake up at five. I still do.</p>
   <div class="arrow">Becomes</div>
-  <div class="result"><small>The book, page 43</small><p>Whoever woke up first got to be warm. So I learned to wake up at five. I still do.</p></div>
+  <div class="result"><small>The book, page 42</small><p>Whoever woke up first got to be warm. So I learned to wake up at five. I still do.</p></div>
   <p class="note">We take out the “um”s, the “you know”s and the false starts, and add capitals and full stops. That’s all. You read every chapter before it prints.</p>
  </div>
 </section>
