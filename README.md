@@ -1,4 +1,4 @@
-# Waitlist page
+# Told Out Loud waitlist page
 
 One page with an email sign-up and a free download, "The questions nobody asks at dinner".
 
